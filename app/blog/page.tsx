@@ -21,6 +21,14 @@ type Post = {
 
 const posts: Post[] = [
   {
+    slug: "car-wash-energy-costs",
+    title: "Car Wash Energy Costs: Hot Water, Dryers, and the Winter Salt Season",
+    date: "2026-11-30",
+    summary:
+      "Road salt and slush bring the winter rush — and hot water, dryers, pumps, and heated bays drive the bill up with it. Where the money goes, which part you can shop, and the checks to make as winter starts.",
+    tag: "Industry Spotlight",
+  },
+  {
     slug: "bandwidth-clause-explained",
     title: "Bandwidth Clauses Explained: What Happens When Your Usage Swings",
     date: "2026-11-27",
