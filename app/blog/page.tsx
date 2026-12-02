@@ -21,6 +21,14 @@ type Post = {
 
 const posts: Post[] = [
   {
+    slug: "evergreen-clause-explained",
+    title: "Evergreen Clauses Explained: When Your Energy Contract Just Keeps Going",
+    date: "2026-12-02",
+    summary:
+      "An evergreen clause lets your energy contract continue past its end date unless you cancel the right way. How it differs from auto-renewal, the three things to find in your agreement, and the December calendar habit that prevents surprises.",
+    tag: "Contracts",
+  },
+  {
     slug: "car-wash-energy-costs",
     title: "Car Wash Energy Costs: Hot Water, Dryers, and the Winter Salt Season",
     date: "2026-11-30",
