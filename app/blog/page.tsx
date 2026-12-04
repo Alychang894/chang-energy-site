@@ -21,6 +21,14 @@ type Post = {
 
 const posts: Post[] = [
   {
+    slug: "december-morning-startup-demand-spike",
+    title: "The December Morning Startup: How Turning Everything On at Once Spikes Your Bill",
+    date: "2026-12-04",
+    summary:
+      "On a cold December morning, heat, lights, ovens, and equipment all starting at the same minute can set your demand charge for the whole month. How the morning startup spike works, and a simple stagger that softens it.",
+    tag: "Seasonal",
+  },
+  {
     slug: "evergreen-clause-explained",
     title: "Evergreen Clauses Explained: When Your Energy Contract Just Keeps Going",
     date: "2026-12-02",
