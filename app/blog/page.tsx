@@ -21,6 +21,14 @@ type Post = {
 
 const posts: Post[] = [
   {
+    slug: "pet-boarding-grooming-energy-costs",
+    title: "Pet Boarding and Grooming Energy Costs: Full Kennels, Warm Baths, and the Holiday Rush",
+    date: "2026-12-07",
+    summary:
+      "December is peak boarding season — every kennel full, baths and dryers running all day, laundry that never stops, and heat on around the clock. Where the money goes, which part you can shop, and the checks to make now.",
+    tag: "Industry Spotlight",
+  },
+  {
     slug: "december-morning-startup-demand-spike",
     title: "The December Morning Startup: How Turning Everything On at Once Spikes Your Bill",
     date: "2026-12-04",
