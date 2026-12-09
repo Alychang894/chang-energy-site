@@ -21,6 +21,14 @@ type Post = {
 
 const posts: Post[] = [
   {
+    slug: "early-termination-fee-explained",
+    title: "Early Termination Fees Explained: What Leaving a Contract Early Really Costs",
+    date: "2026-12-09",
+    summary:
+      "Thinking about switching suppliers before your contract ends? How early termination fees work, where to find yours in the agreement, and the simple math to run before you decide in December.",
+    tag: "Contracts",
+  },
+  {
     slug: "pet-boarding-grooming-energy-costs",
     title: "Pet Boarding and Grooming Energy Costs: Full Kennels, Warm Baths, and the Holiday Rush",
     date: "2026-12-07",
