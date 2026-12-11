@@ -16,6 +16,7 @@ export async function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   ${url("/blog", new Date().toISOString(), "weekly", "0.7")}
+  ${url("/blog/holiday-shutdown-energy-plan", "2026-12-11T00:00:00.000Z")}
   ${url("/blog/early-termination-fee-explained", "2026-12-09T00:00:00.000Z")}
   ${url("/blog/pet-boarding-grooming-energy-costs", "2026-12-07T00:00:00.000Z")}
   ${url("/blog/december-morning-startup-demand-spike", "2026-12-04T00:00:00.000Z")}

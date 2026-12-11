@@ -21,6 +21,14 @@ type Post = {
 
 const posts: Post[] = [
   {
+    slug: "holiday-shutdown-energy-plan",
+    title: "Closing Between Christmas and New Year's? Don't Pay to Heat an Empty Building",
+    date: "2026-12-11",
+    summary:
+      "Many small businesses close or slow down between Christmas and New Year's. How to set back heat safely, protect pipes and inventory, turn off what doesn't need to run, and reopen in stages without a demand spike.",
+    tag: "Seasonal",
+  },
+  {
     slug: "early-termination-fee-explained",
     title: "Early Termination Fees Explained: What Leaving a Contract Early Really Costs",
     date: "2026-12-09",
