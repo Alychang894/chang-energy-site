@@ -21,6 +21,14 @@ type Post = {
 
 const posts: Post[] = [
   {
+    slug: "church-nonprofit-energy-costs",
+    title: "Church and Nonprofit Energy Costs: Full Pews, Big Rooms, and Winter Heating Bills",
+    date: "2026-12-14",
+    summary:
+      "December brings extra services, concerts, and gatherings — and big, hard-to-heat rooms that sit empty most of the week. Where the money goes, which part you can shop, and the checks to make now.",
+    tag: "Industry Spotlight",
+  },
+  {
     slug: "holiday-shutdown-energy-plan",
     title: "Closing Between Christmas and New Year's? Don't Pay to Heat an Empty Building",
     date: "2026-12-11",
