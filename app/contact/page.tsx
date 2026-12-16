@@ -9,12 +9,20 @@ export default function ContactPage() {
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setStatus("submitting");
     setError("");
 
     const form = e.currentTarget;
     const data = new FormData(form);
 
+    const email = String(data.get("email") || "").trim();
+    const phone = String(data.get("phone") || "").trim();
+    if (!email && !phone) {
+      setStatus("error");
+      setError("Add an email or a phone number — whichever you prefer — so Ben can reach you.");
+      return;
+    }
+
+    setStatus("submitting");
     try {
       const res = await fetch("/api/contact", { method: "POST", body: data });
       if (!res.ok) throw new Error(await res.text());
@@ -27,9 +35,9 @@ export default function ContactPage() {
   }
 
   const nextSteps = [
-    { t: "We audit your bill", d: "Line-by-line review for errors, bad tariffs, and demand-charge waste — usually within 1 business day." },
-    { t: "We shop suppliers", d: "Your usage goes out for competitive bids. You see every option with transparent markups." },
-    { t: "You approve, we switch", d: "Pick the rate that fits. We handle the paperwork; your utility keeps delivering, uninterrupted." },
+    { t: "Ben reads your bill", d: "Every line — the rate, the end date, and page two — usually within 1 business day." },
+    { t: "You see real options", d: "Your usage goes out for competitive bids. You see every option with the numbers in the open." },
+    { t: "You decide, we handle it", d: "Pick the rate that fits. We handle the paperwork; your utility keeps delivering, uninterrupted." },
   ];
 
   return (
@@ -43,77 +51,80 @@ export default function ContactPage() {
         <div className="relative mx-auto max-w-7xl px-6 py-14 md:py-16">
           <span className="eyebrow">Free bill review</span>
           <h1 className="mt-4 text-3xl font-bold tracking-tight text-white md:text-5xl">
-            Get your free bill review
+            Send Ben your bill
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-slate-300">
-            Upload your utility bill and a few details — it takes about a
-            minute. We&apos;ll audit it line by line, shop competitive supplier
-            rates, and follow up with a clear savings picture — no obligation.
+            That&apos;s really all it takes. Upload a recent bill — a photo from
+            your phone is perfect — add one way to reach you, and Ben will read
+            every line himself and tell you straight what you should be paying.
+            Free, and no obligation.
           </p>
         </div>
       </section>
 
       <section className="bg-white py-12 md:py-16">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[1fr_360px]">
-          {/* Form — logic and field names untouched */}
           <form onSubmit={onSubmit} className="card space-y-6 p-6 shadow-lift md:p-8">
-            <div className="grid gap-4 md:grid-cols-2">
-              <div>
-                <label className="block text-sm font-medium text-slate-800">First name</label>
-                <input name="firstName" required className="input" placeholder="First Name" />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-slate-800">Last name</label>
-                <input name="lastName" required className="input" placeholder="Last Name" />
-              </div>
+            {/* Bill first — everything else is optional detail */}
+            <div className="rounded-xl border-2 border-dashed border-brand-300 bg-brand-50 p-5">
+              <label className="block text-base font-bold text-slate-900">
+                1. Upload your electric bill
+              </label>
+              <p className="mt-1 text-sm text-slate-600">
+                A photo from your phone works great. PDF is fine too.
+              </p>
+              <input
+                name="bill"
+                type="file"
+                accept="image/*,.pdf"
+                className="input mt-3 w-full file:mr-4 file:rounded-lg file:border-0 file:bg-slate-950 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-slate-800"
+              />
+              <p className="mt-2 text-xs text-slate-500">
+                Up to ~12MB. Your bill is used only for your review — never shared.
+              </p>
             </div>
 
-            <div className="grid gap-4 md:grid-cols-2">
-              <div>
-                <label className="block text-sm font-medium text-slate-800">Company</label>
-                <input name="company" required className="input" placeholder="Business Name" />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-slate-800">Role / Title</label>
-                <input name="title" className="input" placeholder="Title" />
-              </div>
-            </div>
-
-            <div className="grid gap-4 md:grid-cols-2">
-              <div>
-                <label className="block text-sm font-medium text-slate-800">Work email</label>
-                <input name="email" type="email" required className="input" placeholder="you@company.com" />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-slate-800">Phone</label>
-                <input name="phone" className="input" placeholder="(555) 555-5555" />
+            <div>
+              <p className="text-base font-bold text-slate-900">2. How can Ben reach you?</p>
+              <p className="mt-1 text-sm text-slate-600">
+                Email or phone — whichever you prefer. Just one is plenty.
+              </p>
+              <div className="mt-3 grid gap-4 md:grid-cols-2">
+                <div>
+                  <label className="block text-sm font-medium text-slate-800">Email</label>
+                  <input name="email" type="email" className="input" placeholder="you@company.com" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-800">Phone</label>
+                  <input name="phone" type="tel" className="input" placeholder="(555) 555-5555" />
+                </div>
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-800">Message (optional)</label>
-              <textarea name="message" rows={4} className="textarea" placeholder="Sites, goals, timing…"></textarea>
-            </div>
-
-            <div className="rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 p-5">
-              <label className="block text-sm font-semibold text-slate-800">
-                Upload a recent utility bill
-              </label>
-              <input
-                name="bill"
-                type="file"
-                accept=".pdf,.jpg,.jpeg,.png,.webp"
-                className="input mt-2 w-full file:mr-4 file:rounded-lg file:border-0 file:bg-slate-950 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-slate-800"
-              />
-              <p className="mt-2 text-xs text-slate-500">
-                PDF, JPG, or PNG. Up to ~10MB. You can also share more later.
-              </p>
-              <p className="mt-2 text-sm text-slate-600">
-                Questions first?{" "}
-                <a href="mailto:ben@changenergygroup.com" className="font-semibold text-brand-600 hover:text-brand-700">
-                  ben@changenergygroup.com
-                </a>
-              </p>
+              <p className="text-base font-bold text-slate-900">3. A little about you <span className="font-normal text-slate-500">(optional)</span></p>
+              <div className="mt-3 grid gap-4 md:grid-cols-2">
+                <div>
+                  <label className="block text-sm font-medium text-slate-800">Your name</label>
+                  <input name="firstName" className="input" placeholder="First name" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-800">Last name</label>
+                  <input name="lastName" className="input" placeholder="Last name" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-800">Business name</label>
+                  <input name="company" className="input" placeholder="Business name" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-800">Role / Title</label>
+                  <input name="title" className="input" placeholder="Owner, manager…" />
+                </div>
+              </div>
+              <div className="mt-4">
+                <label className="block text-sm font-medium text-slate-800">Anything Ben should know? (optional)</label>
+                <textarea name="message" rows={3} className="textarea" placeholder="Sites, goals, timing…"></textarea>
+              </div>
             </div>
 
             {status === "error" && (
@@ -123,20 +134,25 @@ export default function ContactPage() {
             )}
             {status === "success" && (
               <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">
-                Thanks — we&apos;ve received your info. A consultant will reach out shortly.
+                Got it — your bill is with Ben. He&apos;ll read it himself and get
+                back to you, usually within one business day.
               </div>
             )}
 
             <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
               <button disabled={status === "submitting"} className="btn btn-primary btn-lg">
-                {status === "submitting" ? "Submitting…" : "Send My Bill for Review"}
+                {status === "submitting" ? "Sending…" : "Send My Bill to Ben — Free"}
               </button>
               <a href="/resources" className="btn btn-outline">
                 View Guides
               </a>
             </div>
             <p className="text-xs text-slate-500">
-              Your bill is used only for the review. We never share your information.
+              Questions first? Email{" "}
+              <a href="mailto:ben@changenergygroup.com" className="font-semibold text-brand-600 hover:text-brand-700">
+                ben@changenergygroup.com
+              </a>{" "}
+              — a real person (Ben) answers.
             </p>
           </form>
 
@@ -165,9 +181,9 @@ export default function ContactPage() {
                 className="pointer-events-none absolute inset-0 bg-[radial-gradient(300px_160px_at_50%_0px,rgba(249,115,22,0.2),transparent)]"
               />
               <div className="relative">
-                <h2 className="text-lg font-semibold text-white">Prefer email?</h2>
+                <h2 className="text-lg font-semibold text-white">Rather just email it?</h2>
                 <p className="mt-1 text-sm text-slate-300">
-                  Send your bill straight to our inbox — a real person reviews every one.
+                  Send your bill straight to Ben&apos;s inbox — he reads every one himself.
                 </p>
                 <a
                   href="mailto:ben@changenergygroup.com"

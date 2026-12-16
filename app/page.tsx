@@ -1,23 +1,89 @@
 // app/page.tsx
 import type { Metadata } from "next";
-import Hero from "../components/Hero";
 import Offering from "../components/Offering";
 import FadeIn from "../components/FadeIn";
+import QuickUpload from "../components/QuickUpload";
+import { SOCIALS } from "../lib/socials";
+import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Business Electricity Broker for Small Business",
+  title: "Free Business Energy Bill Review — Ben Chang",
   description:
-    "Chang Energy negotiates lower commercial electricity rates for small businesses in PA, OH, TX, and New England. Free bill review — upload your bill and see what you should be paying.",
+    "Bill doubled? Rate tripled? Nobody warned you. Ben Chang reads business energy bills for free — every line, including page two. Upload your bill in 30 seconds.",
   alternates: { canonical: "/" },
 };
 
+function HeroHome() {
+  return (
+    <section id="upload" className="relative overflow-hidden">
+      <Image
+        src="/images/hero-storefront.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-center"
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/70 to-slate-950/90" />
+
+      <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-6 py-16 md:py-24 lg:grid-cols-[1.05fr_0.95fr]">
+        <FadeIn>
+          <div className="text-white">
+            <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-brand-200 ring-1 ring-white/15 backdrop-blur">
+              Ben Chang · Chang Energy Group
+            </p>
+            <h1 className="mt-6 text-4xl font-bold leading-[1.08] tracking-tight md:text-6xl">
+              Your bill doubled.
+              <br />
+              Your rate tripled.
+              <br />
+              <span className="text-brand-400">Nobody warned you.</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-200 md:text-xl">
+              I&apos;m Ben Chang. I read business energy bills for free — every
+              line, including page two, where the rate, the end date, and the
+              traps live. Send me yours and I&apos;ll show you what you should
+              be paying. Straight answers, no sales pitch.
+            </p>
+            <ul className="mt-7 space-y-2.5 text-[15px] text-slate-200">
+              {[
+                "Takes about 30 seconds — a phone photo works",
+                "Ben reads it himself, not a call center",
+                "Free, no obligation, no pushy follow-up calls",
+              ].map((t) => (
+                <li key={t} className="flex items-start gap-2.5">
+                  <svg
+                    className="mt-0.5 flex-none text-brand-400"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M16.7 5.3a1 1 0 00-1.4-1.4L8 11.17 4.7 7.88a1 1 0 10-1.4 1.42l4 4a1 1 0 001.4 0l8-8z" />
+                  </svg>
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </FadeIn>
+
+        <FadeIn delay={150}>
+          <QuickUpload />
+        </FadeIn>
+      </div>
+    </section>
+  );
+}
+
 function TrustBar() {
   const items = [
-    { t: "No hidden markups", d: "You'll see exactly what the supplier charges." },
-    { t: "Same utility, same wires", d: "Nothing changes except the rate you pay." },
-    { t: "Free bill review", d: "No obligation — and no pushy sales calls, ever." },
-    { t: "One person who knows you", d: "A real point of contact, not a call center." },
+    { t: "Ben reads every bill himself", d: "The rate, the end date, and page two — where the traps live." },
+    { t: "No hidden markups", d: "You see exactly what the supplier charges. Every number, in the open." },
+    { t: "Same utility, same wires", d: "Your power never blinks. Only the rate you pay changes." },
+    { t: "Free, and straight with you", d: "If I can't beat what you're paying, I'll tell you that too." },
   ];
   return (
     <section className="border-b border-slate-200 bg-white">
@@ -42,32 +108,100 @@ function TrustBar() {
   );
 }
 
+const stories = [
+  {
+    hook: "He said no at 6 cents. Now he pays double.",
+    body: "An owner passed on a 6-cent rate because it didn't feel urgent. The market didn't wait — his next rate came in at 12.66 cents. The bill never asked his permission.",
+  },
+  {
+    hook: "Later has a price tag.",
+    body: "\"Not now. After the holidays. When things slow down.\" Meanwhile the contract renewed itself, at the new rate, while he was busy running his shop.",
+  },
+  {
+    hook: "Your bill is two bills. You read the wrong one.",
+    body: "Page one is just the total. Page two is where the rate, the end date, and the rollover traps are printed — the page nobody reads until it's too late.",
+  },
+  {
+    hook: "AI moved in. You pay.",
+    body: "The grid auctions off backup power every year. Three years ago it went for $29. Then the data centers showed up — $270, then $329 — and the cost got spread into every business's supply rate. Fair, or theft?",
+  },
+  {
+    hook: "Ten years. Same broker.",
+    body: "Jose has made pizzas for a long time, and for ten years he's trusted one person to read his energy contract. Not because of a pitch — because that person actually reads it.",
+  },
+  {
+    hook: "The power company never calls.",
+    body: "Nobody phones you to say your rate doubled. Nobody explains it, either. It just shows up on the bill, and you're expected to pay it. That's the whole game.",
+  },
+];
+
+function Stories() {
+  return (
+    <section className="bg-brand-50">
+      <div className="mx-auto max-w-7xl px-6 py-20 md:py-24">
+        <div className="mx-auto max-w-3xl text-center">
+          <FadeIn>
+            <span className="eyebrow justify-center">Real stories, real bills</span>
+            <h2 className="h2 mt-4">The stories Ben tells every week</h2>
+            <p className="p mx-auto mt-4 max-w-2xl text-lg">
+              These are the situations that land on Ben&apos;s desk — and the
+              ones he breaks down on video, contract by contract. If one of
+              them sounds like your shop, that&apos;s not a coincidence.
+            </p>
+          </FadeIn>
+        </div>
+
+        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {stories.map((s, i) => (
+            <FadeIn key={s.hook} delay={i * 70}>
+              <div className="card flex h-full flex-col p-7">
+                <p className="text-lg font-bold leading-snug tracking-tight text-slate-900">
+                  {s.hook}
+                </p>
+                <p className="mt-3 flex-1 text-[15px] leading-relaxed text-slate-600">
+                  {s.body}
+                </p>
+                <a
+                  href="#upload"
+                  className="mt-5 text-sm font-semibold text-brand-600 hover:text-brand-700"
+                >
+                  Get your bill read →
+                </a>
+              </div>
+            </FadeIn>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const steps = [
   {
     n: "1",
-    title: "Upload your bill",
-    body: "Snap a photo or attach a PDF of a recent electricity bill through our secure form. It takes about a minute — and your free review starts the moment it lands.",
+    title: "Snap your bill",
+    body: "One photo of a recent electric bill. That's the whole application — no forms, no account numbers, no homework. Thirty seconds, tops.",
   },
   {
     n: "2",
-    title: "We shop & audit",
-    body: "We shop your usage against competitive supplier bids and go through your bill line by line — catching errors, wrong tariffs, and inflated demand charges.",
+    title: "Ben reads every line",
+    body: "Your rate, your end date, the page-two traps — plus a line-by-line check for billing errors and demand-charge waste, and real supplier bids on your usage.",
   },
   {
     n: "3",
-    title: "You approve the rate",
-    body: "You get simple side-by-side options with everything spelled out. Pick the one you like — we handle the switch paperwork, and your utility keeps delivering without missing a beat.",
+    title: "You see the number",
+    body: "What you're paying next to what you should be paying, in plain English. Like it, we handle the switch. Don't, you keep the reading for free.",
   },
 ];
 
 function HowItWorks() {
   return (
-    <section className="bg-slate-50">
+    <section className="bg-white">
       <div className="mx-auto max-w-7xl px-6 py-20 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
           <FadeIn>
             <span className="eyebrow justify-center">How it works</span>
-            <h2 className="h2 mt-4">From your bill to a better rate in three steps</h2>
+            <h2 className="h2 mt-4">Thirty seconds now. Answers within a day.</h2>
             <p className="p mx-auto mt-4 max-w-2xl text-lg">
               No cold calls, no 40-page contracts to decode. Just a clear look
               at what you&apos;re paying and what you could be paying.
@@ -76,14 +210,13 @@ function HowItWorks() {
         </div>
 
         <div className="relative mt-12 grid gap-6 md:grid-cols-3">
-          {/* connector line */}
           <div aria-hidden className="absolute left-[16%] right-[16%] top-8 hidden h-px bg-slate-300 md:block" />
           {steps.map((s, i) => (
             <FadeIn key={s.n} delay={i * 120}>
               <div className="card relative h-full p-7 text-center">
                 <span className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-950 text-2xl font-bold text-white shadow-md">
                   {s.n}
-                  <span className="absolute -right-1 -top-1 h-4 w-4 rounded-full bg-brand-500 ring-4 ring-slate-50" />
+                  <span className="absolute -right-1 -top-1 h-4 w-4 rounded-full bg-brand-500 ring-4 ring-white" />
                 </span>
                 <h3 className="mt-5 text-lg font-semibold text-slate-900">{s.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{s.body}</p>
@@ -91,15 +224,87 @@ function HowItWorks() {
             </FadeIn>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
 
-        <FadeIn delay={200}>
-          <p className="mt-8 text-center text-[15px] text-slate-600">
-            Prefer email?{" "}
-            <a href="mailto:ben@changenergygroup.com" className="link-brand font-semibold">
-              ben@changenergygroup.com
-            </a>{" "}
-            — a real person reviews every bill.
+function MeetBen() {
+  const stands = [
+    "The contract is written to beat you — unless somebody actually reads it.",
+    "Owners over utilities. Every time.",
+    "Every number in the open. No hidden markups, ever.",
+    "If I can't beat your rate, I'll tell you straight.",
+  ];
+  return (
+    <section className="band-dark">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(800px_340px_at_20%_0px,rgba(249,115,22,0.16),transparent)]"
+      />
+      <div className="relative mx-auto grid max-w-7xl items-start gap-10 px-6 py-20 md:py-24 lg:grid-cols-2">
+        <FadeIn>
+          <span className="eyebrow">Meet Ben</span>
+          <h2 className="mt-4 text-3xl font-bold tracking-tight text-white md:text-4xl">
+            The man who reads the paper
+          </h2>
+          <p className="mt-5 text-lg leading-relaxed text-slate-300">
+            Ben Chang runs Chang Energy Group. He&apos;s a husband, a dad, and
+            a business owner himself — and he does the one thing the energy
+            companies count on you never doing: he reads the actual contract.
+            The filing. The receipt. Every line.
           </p>
+          <p className="mt-4 text-lg leading-relaxed text-slate-300">
+            That&apos;s why owners keep him. One pizza maker has trusted Ben
+            with his contract for ten years — not because of a sales pitch,
+            but because when the bill shows up, Ben can tell him exactly
+            what&apos;s on it and why.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            {SOCIALS.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline-light !px-5 !py-2.5 !text-sm"
+              >
+                {s.label}
+              </a>
+            ))}
+          </div>
+          <p className="mt-4 text-sm text-slate-400">
+            Watch Ben break down real bills and real contracts — same stories,
+            every week.
+          </p>
+        </FadeIn>
+
+        <FadeIn delay={120}>
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-7">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-brand-300">
+              What Ben stands for
+            </h3>
+            <ul className="mt-5 space-y-4">
+              {stands.map((t) => (
+                <li key={t} className="flex items-start gap-3 text-[17px] font-medium leading-relaxed text-white">
+                  <svg
+                    className="mt-1 flex-none text-brand-400"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M16.7 5.3a1 1 0 00-1.4-1.4L8 11.17 4.7 7.88a1 1 0 10-1.4 1.42l4 4a1 1 0 001.4 0l8-8z" />
+                  </svg>
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <a href="#upload" className="btn btn-primary btn-lg mt-8 w-full">
+              Upload Your Bill — Ben Reads It Free
+            </a>
+          </div>
         </FadeIn>
       </div>
     </section>
@@ -222,23 +427,23 @@ function FinalCta() {
       <div className="relative mx-auto max-w-4xl px-6 py-20 text-center md:py-24">
         <FadeIn>
           <h2 className="text-3xl font-bold tracking-tight text-white md:text-5xl">
-            Let&apos;s take a look at your bill.
+            Thirty seconds. One photo of your bill.
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-300">
-            Snap a photo of your latest electric bill and send it our way. A
-            real person will dig in and show you what&apos;s possible — usually
-            within a few days.
+            That&apos;s all it takes to find out what you should be paying.
+            Ben reads it himself and tells you straight — usually within one
+            business day.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Link href="/contact" className="btn btn-primary btn-lg">
-              Get My Free Bill Review
-            </Link>
+            <a href="#upload" className="btn btn-primary btn-lg">
+              Upload My Bill
+            </a>
             <a href="mailto:ben@changenergygroup.com" className="btn btn-lg btn-outline-light">
-              Email Us Instead
+              Email It Instead
             </a>
           </div>
           <p className="mt-6 text-sm text-slate-400">
-            Free review · No obligation · Every bill reviewed by a real human
+            Free review · No obligation · Ben reads every bill himself
           </p>
         </FadeIn>
       </div>
@@ -249,18 +454,11 @@ function FinalCta() {
 export default function HomePage() {
   return (
     <>
-      <Hero
-        eyebrow="Your business energy partner"
-        title="Your electricity bill is negotiable."
-        subtitle="Your electric bill shouldn't be a mystery — or a budget-killer. Upload a recent bill and a real person will shop better supplier rates for you, check every line for errors, and show you where your money is actually going. Free review, zero obligation. We help everyone from corner restaurants to multi-site operations across PA, OH, TX, and New England."
-        imageUrl="/images/hero-storefront.jpg"
-        ctas={[
-          { label: "Get My Free Bill Review", href: "/contact", variant: "primary" },
-          { label: "Email Us", href: "mailto:ben@changenergygroup.com", variant: "outline" },
-        ]}
-      />
+      <HeroHome />
       <TrustBar />
+      <Stories />
       <HowItWorks />
+      <MeetBen />
       <Offering />
       <IndustriesStrip />
       <Faq />

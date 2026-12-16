@@ -28,8 +28,13 @@ export async function POST(req: Request) {
     const phone = String(form.get("phone") || "").trim();
     const message = String(form.get("message") || "").trim();
 
-    if (!firstName || !company || !email) {
-      return new NextResponse("Missing required fields.", { status: 400 });
+    // Frictionless rule: one way to reach you is enough. Name and company
+    // are optional — the bill itself carries most of what we need.
+    if (!email && !phone) {
+      return new NextResponse(
+        "Add a cell number or email so we can reach you.",
+        { status: 400 }
+      );
     }
 
     // --- Bill upload (optional) ---
@@ -48,9 +53,19 @@ export async function POST(req: Request) {
       billBase64 = Buffer.from(await file.arrayBuffer()).toString("base64");
     }
 
+    if (!billBase64 && !message) {
+      return new NextResponse(
+        "Attach your bill (a photo is fine) or tell us what you need.",
+        { status: 400 }
+      );
+    }
+
+    const source = String(form.get("source") || "website/contact").trim();
+    const companyDisplay = company || "Bill upload — no business name given";
+
     const now = new Date();
     const stamp = now.toISOString().replace(/[:.]/g, "-");
-    const slug = company
+    const slug = (company || firstName || "bill-upload")
       .toLowerCase()
       .replace(/[^\w]+/g, "-")
       .slice(0, 60);
@@ -65,7 +80,7 @@ export async function POST(req: Request) {
       phone,
       message,
       billFileName: billName,
-      source: "website/contact",
+      source,
     };
 
     // --- Private backup in Blob storage (best-effort, never blocks the lead) ---
@@ -94,8 +109,8 @@ export async function POST(req: Request) {
     if (apiKey) {
       try {
         const rows: Array<[string, string]> = [
-          ["Name", `${firstName} ${lastName}`.trim()],
-          ["Company", company],
+          ["Name", `${firstName} ${lastName}`.trim() || "—"],
+          ["Company", companyDisplay],
           ["Title", title || "—"],
           ["Email", email],
           ["Phone", phone || "—"],
@@ -103,7 +118,7 @@ export async function POST(req: Request) {
           ["Message", message || "—"],
         ];
         const html = `
-          <h2>New website lead — ${esc(company)}</h2>
+          <h2>New website lead — ${esc(companyDisplay)}</h2>
           <table cellpadding="6" cellspacing="0" border="0">
             ${rows
               .map(
@@ -123,8 +138,8 @@ export async function POST(req: Request) {
           body: JSON.stringify({
             from: FROM_EMAIL,
             to: [LEAD_EMAIL],
-            reply_to: email,
-            subject: `New lead: ${company} (${firstName} ${lastName})`.slice(0, 120),
+            ...(email ? { reply_to: email } : {}),
+            subject: `New lead: ${companyDisplay} (${`${firstName} ${lastName}`.trim() || "no name"})`.slice(0, 120),
             html,
             ...(billBase64 && billName
               ? { attachments: [{ filename: billName, content: billBase64 }] }

@@ -1,6 +1,7 @@
 // components/Footer.tsx
 import Logo from "./Logo";
 import Link from "next/link";
+import { SOCIALS } from "../lib/socials";
 
 const solutionLinks = [
   { href: "/solutions", label: "Procurement & Risk Strategy" },
@@ -37,9 +38,23 @@ export default function Footer() {
               <Logo variant="light" className="h-9 w-auto" />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
-              Transparent energy procurement and demand strategy for businesses
-              that are tired of overpaying for electricity.
+              Ben Chang reads your energy bill so you don&apos;t have to — and
+              shows you what you should be paying. Plain English, every number
+              in the open.
             </p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {SOCIALS.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full border border-white/15 px-3.5 py-1.5 text-xs font-semibold text-slate-300 transition-colors hover:border-brand-400 hover:text-white"
+                >
+                  {s.label}
+                </a>
+              ))}
+            </div>
             <p className="mt-4 text-sm text-slate-400">
               Serving businesses across{" "}
               <span className="font-medium text-slate-200">

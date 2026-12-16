@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import StickyUploadBar from "../components/StickyUploadBar";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -121,6 +122,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         {/* Site footer */}
         <Footer />
+
+        {/* Mobile sticky bill-upload bar */}
+        <StickyUploadBar />
 
         {/* Vercel Web Analytics */}
         <Analytics />

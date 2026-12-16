@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "What is the average commercial electricity rate in New England?",
-    a: "It varies by state — MA 24.11¢, RI 23.31¢, CT 19.29¢, ME 21.33¢, NH 20.99¢ per kWh (EIA commercial data, checked November 2026). All are among the highest in the country, driven by winter natural gas constraints.",
+    a: "It varies by state — MA 23.75¢, RI 22.85¢, CT 20.34¢, ME 20.32¢, NH 20.96¢ per kWh (EIA commercial data, checked December 2026). All are among the highest in the country, driven by winter natural gas constraints.",
   },
   {
     q: "Why is my commercial rate higher than the New England average?",
@@ -45,11 +45,11 @@ const faqs = [
 ];
 
 const bars = [
-  { label: "Massachusetts", value: 24.11, highlight: true },
-  { label: "Rhode Island", value: 23.31, highlight: true },
-  { label: "Connecticut", value: 19.29, highlight: true },
-  { label: "Maine", value: 21.33, highlight: true },
-  { label: "New Hampshire", value: 20.99, highlight: true },
+  { label: "Massachusetts", value: 23.75, highlight: true },
+  { label: "Rhode Island", value: 22.85, highlight: true },
+  { label: "Connecticut", value: 20.34, highlight: true },
+  { label: "Maine", value: 20.32, highlight: true },
+  { label: "New Hampshire", value: 20.96, highlight: true },
   { label: "Texas (for contrast)", value: 8.96, highlight: false },
 ];
 const maxBar = Math.max(...bars.map((b) => b.value));
@@ -129,7 +129,7 @@ export default function NewEnglandPage() {
         <div className="mx-auto max-w-7xl px-6">
           <FadeIn>
             <p className="text-sm font-bold uppercase tracking-wider text-brand-700">
-              Rates checked November 2026
+              Rates checked December 2026
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">
               New England&apos;s commercial average: 19–24¢/kWh
@@ -137,8 +137,8 @@ export default function NewEnglandPage() {
             <p className="mt-3 max-w-3xl text-slate-600">
               The highest regional rates in the country, state by state
               (EIA commercial retail data, via Integrity Energy):
-              Massachusetts 24.11¢, Rhode Island 23.31¢, Connecticut
-              19.29¢, Maine 21.33¢, New Hampshire 20.99¢.
+              Massachusetts 23.75¢, Rhode Island 22.85¢, Connecticut
+              20.34¢, Maine 20.32¢, New Hampshire 20.96¢.
             </p>
           </FadeIn>
           <FadeIn delay={100}>
@@ -169,7 +169,7 @@ export default function NewEnglandPage() {
               ))}
             </div>
             <p className="mt-4 max-w-2xl text-sm text-slate-600">
-              Massachusetts at 24.11¢ is more than 2.5x Texas at 8.96¢. This is
+              Massachusetts at 23.75¢ is more than 2.5x Texas at 8.96¢. This is
               the painliest turf in American commercial electricity —
               and the place where a good contract matters most.
             </p>

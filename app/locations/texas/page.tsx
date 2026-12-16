@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "What is the average commercial electricity rate in Texas?",
-    a: "About 8.96¢/kWh statewide, per EIA commercial retail data (checked November 2026) — among the lowest in the country. But Texas also has the widest spread between the cheapest and priciest plans, so the average says little about any single bill.",
+    a: "About 8.96¢/kWh statewide, per EIA commercial retail data (checked December 2026) — among the lowest in the country. But Texas also has the widest spread between the cheapest and priciest plans, so the average says little about any single bill.",
   },
   {
     q: "Why is my commercial rate higher than the Texas average?",
@@ -46,9 +46,9 @@ const faqs = [
 
 const bars = [
   { label: "Texas", value: 8.96, highlight: true },
-  { label: "Ohio", value: 12.31, highlight: false },
-  { label: "Pennsylvania", value: 13.93, highlight: false },
-  { label: "Massachusetts", value: 24.11, highlight: false },
+  { label: "Ohio", value: 12.82, highlight: false },
+  { label: "Pennsylvania", value: 13.74, highlight: false },
+  { label: "Massachusetts", value: 23.75, highlight: false },
 ];
 const maxBar = Math.max(...bars.map((b) => b.value));
 
@@ -132,7 +132,7 @@ export default function TexasPage() {
         <div className="mx-auto max-w-7xl px-6">
           <FadeIn>
             <p className="text-sm font-bold uppercase tracking-wider text-brand-700">
-              Rates checked November 2026
+              Rates checked December 2026
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">
               Texas&apos;s commercial average: 8.96¢/kWh
@@ -173,7 +173,7 @@ export default function TexasPage() {
               ))}
             </div>
             <p className="mt-4 max-w-2xl text-sm text-slate-600">
-              Massachusetts businesses pay 24.11¢/kWh on average — more
+              Massachusetts businesses pay 23.75¢/kWh on average — more
               than 2.5x Texas. Cheap on average doesn&apos;t mean cheap for you.
             </p>
             <p className="mt-2 max-w-2xl text-xs text-slate-500">
