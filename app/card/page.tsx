@@ -5,6 +5,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { SOCIALS } from "../../lib/socials";
 
 export const metadata: Metadata = {
   title: { absolute: "Ben Chang — Chang Energy Group" },
@@ -84,6 +85,20 @@ export default function CardPage() {
           <Link href="/" className="btn btn-outline w-full">
             Visit the Website
           </Link>
+        </div>
+
+        <div className="mt-6 flex flex-wrap justify-center gap-2">
+          {SOCIALS.map((s) => (
+            <a
+              key={s.label}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full border border-slate-300 px-3.5 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:border-brand-400 hover:text-brand-600"
+            >
+              {s.label}
+            </a>
+          ))}
         </div>
 
         <p className="mt-6 text-xs text-slate-400">
