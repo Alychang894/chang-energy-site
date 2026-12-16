@@ -21,6 +21,14 @@ type Post = {
 
 const posts: Post[] = [
   {
+    slug: "space-heater-energy-costs",
+    title: "The Space Heater Problem: A Small Plug With a Big Winter Bill",
+    date: "2026-12-16",
+    summary:
+      "One cold corner leads to one plug-in heater, then three more — running all shift, piling onto your busiest moments, and hiding the real problem. Why space heaters quietly raise a winter bill, and the walk-through to do before buying another one.",
+    tag: "Seasonal",
+  },
+  {
     slug: "church-nonprofit-energy-costs",
     title: "Church and Nonprofit Energy Costs: Full Pews, Big Rooms, and Winter Heating Bills",
     date: "2026-12-14",
