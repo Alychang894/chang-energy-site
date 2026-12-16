@@ -10,6 +10,7 @@ const nav = [
   { href: "/solutions", label: "Solutions" },
   { href: "/industries", label: "Industries" },
   { href: "/why-chang-energy", label: "Why Us" },
+  { href: "/about", label: "About" },
   { href: "/resources", label: "Resources" },
   { href: "/blog", label: "Blog" }, // ← add this
 ];
@@ -17,6 +18,9 @@ const nav = [
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+
+  // The digital business card page stands alone — no site chrome.
+  if (pathname === "/card") return null;
 
   return (
     <header className="sticky top-0 z-50 border-b bg-white/80 backdrop-blur">

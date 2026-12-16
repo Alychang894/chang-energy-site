@@ -260,6 +260,19 @@ function MeetBen() {
             but because when the bill shows up, Ben can tell him exactly
             what&apos;s on it and why.
           </p>
+          <figure className="mt-8">
+            <Image
+              src="/images/ben-chang.jpg"
+              alt="Ben Chang, owner of Chang Energy Group"
+              width={720}
+              height={810}
+              className="w-52 rounded-2xl object-cover ring-1 ring-white/15 md:w-60"
+            />
+            <figcaption className="mt-3 text-sm text-slate-400">
+              Ben Chang — owner of Chang Energy Group. He reads every bill
+              himself.
+            </figcaption>
+          </figure>
           <div className="mt-8 flex flex-wrap gap-3">
             {SOCIALS.map((s) => (
               <a

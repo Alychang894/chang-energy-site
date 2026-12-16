@@ -21,6 +21,7 @@ export async function GET() {
   ${url("/industries/laundromats", "monthly", "0.8")}
   ${url("/industries/auto-shops", "monthly", "0.8")}
   ${url("/why-chang-energy", "monthly", "0.9")}
+  ${url("/about", "monthly", "0.9")}
   ${url("/contract-expired", "monthly", "0.9")}
   ${url("/how-brokers-get-paid", "monthly", "0.9")}
   ${url("/demand-charges-explained", "monthly", "0.9")}

@@ -1,6 +1,9 @@
 // components/Footer.tsx
+"use client";
+
 import Logo from "./Logo";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { SOCIALS } from "../lib/socials";
 
 const solutionLinks = [
@@ -11,6 +14,7 @@ const solutionLinks = [
 ];
 
 const companyLinks = [
+  { href: "/about", label: "About" },
   { href: "/industries", label: "Industries" },
   { href: "/resources", label: "Resources" },
   { href: "/blog", label: "Blog" },
@@ -18,7 +22,11 @@ const companyLinks = [
 ];
 
 export default function Footer() {
+  const pathname = usePathname();
   const year = new Date().getFullYear();
+
+  // The digital business card page stands alone — no site chrome.
+  if (pathname === "/card") return null;
 
   return (
     <footer className="band-dark">
