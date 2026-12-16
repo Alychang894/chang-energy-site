@@ -21,8 +21,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/ben-chang.jpg",
-        width: 720,
-        height: 810,
+        width: 800,
+        height: 800,
         alt: "Ben Chang, owner of Chang Energy Group",
       },
     ],
@@ -49,8 +49,8 @@ export default function CardPage() {
         <Image
           src="/images/ben-chang.jpg"
           alt="Ben Chang, owner of Chang Energy Group"
-          width={720}
-          height={810}
+          width={800}
+          height={800}
           priority
           className="mx-auto w-40 rounded-2xl object-cover md:w-48"
         />

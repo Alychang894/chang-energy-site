@@ -264,8 +264,8 @@ function MeetBen() {
             <Image
               src="/images/ben-chang.jpg"
               alt="Ben Chang, owner of Chang Energy Group"
-              width={720}
-              height={810}
+              width={800}
+              height={800}
               className="w-52 rounded-2xl object-cover ring-1 ring-white/15 md:w-60"
             />
             <figcaption className="mt-3 text-sm text-slate-400">

@@ -43,8 +43,8 @@ export default function AboutPage() {
                 <Image
                   src="/images/ben-chang.jpg"
                   alt="Ben Chang, owner of Chang Energy Group"
-                  width={720}
-                  height={810}
+                  width={800}
+                  height={800}
                   className="w-64 rounded-2xl object-cover shadow-md md:w-80"
                 />
                 <figcaption className="mt-3 text-sm text-slate-500">
