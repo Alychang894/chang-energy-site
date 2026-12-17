@@ -24,7 +24,7 @@ export default function QuickUpload() {
     const contact = String(data.get("contact") || "").trim();
     if (!contact) {
       setStatus("error");
-      setError("Add a cell number or email so Ben can reach you.");
+      setError("Add a cell number or email so your answer can reach you.");
       return;
     }
 
@@ -60,9 +60,9 @@ export default function QuickUpload() {
             </svg>
           </span>
           <div>
-            <p className="text-lg font-bold text-slate-900">Got it. Your bill is with Ben.</p>
+            <p className="text-lg font-bold text-slate-900">Got it — your bill is in.</p>
             <p className="mt-1 text-[15px] leading-relaxed text-slate-600">
-              He reads every bill himself — the rate, the end date, and page two,
+              Every line gets read — your rate, your end date, and page two,
               where the traps live. Expect a straight answer on what you should
               be paying, usually within one business day.
             </p>
@@ -155,12 +155,12 @@ export default function QuickUpload() {
         disabled={status === "submitting"}
         className="btn btn-primary btn-lg mt-4 w-full"
       >
-        {status === "submitting" ? "Sending…" : "Send It to Ben — Free"}
+        {status === "submitting" ? "Sending…" : "Send My Bill — Free"}
       </button>
 
       <p className="mt-3 text-center text-[13px] leading-relaxed text-slate-500">
         Free · No obligation · No sales calls · Your bill stays private —
-        Ben reads it himself, not a call center.
+        a real person reads it, never a call center.
       </p>
     </form>
   );

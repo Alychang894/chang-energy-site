@@ -41,15 +41,15 @@ function HeroHome() {
               <span className="text-brand-400">Nobody warned you.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-200 md:text-xl">
-              I&apos;m Ben Chang. I read business energy bills for free — every
-              line, including page two, where the rate, the end date, and the
-              traps live. Send me yours and I&apos;ll show you what you should
-              be paying. Straight answers, no sales pitch.
+              Page two of your bill is where your rate, your end date, and the
+              traps live — the fine print nobody has time to read. Send yours
+              over: Ben reads it line by line and tells you straight what you
+              should be paying. Free, and no sales pitch.
             </p>
             <ul className="mt-7 space-y-2.5 text-[15px] text-slate-200">
               {[
                 "Takes about 30 seconds — a phone photo works",
-                "Ben reads it himself, not a call center",
+                "Read by a real person — never a call center",
                 "Free, no obligation, no pushy follow-up calls",
               ].map((t) => (
                 <li key={t} className="flex items-start gap-2.5">
@@ -80,10 +80,10 @@ function HeroHome() {
 
 function TrustBar() {
   const items = [
-    { t: "Ben reads every bill himself", d: "The rate, the end date, and page two — where the traps live." },
+    { t: "Every line, actually read", d: "Your rate, your end date, and page two — where the traps live." },
     { t: "No hidden markups", d: "You see exactly what the supplier charges. Every number, in the open." },
     { t: "Same utility, same wires", d: "Your power never blinks. Only the rate you pay changes." },
-    { t: "Free, and straight with you", d: "If I can't beat what you're paying, I'll tell you that too." },
+    { t: "Free, and straight with you", d: "If what you're paying can't be beaten, you'll hear that too." },
   ];
   return (
     <section className="border-b border-slate-200 bg-white">
@@ -127,7 +127,7 @@ const stories = [
   },
   {
     hook: "Ten years. Same broker.",
-    body: "Jose has made pizzas for a long time, and for ten years he's trusted one person to read his energy contract. Not because of a pitch — because that person actually reads it.",
+    body: "Jose has made pizzas for a long time. For ten years, one person has read his energy contract before he signs anything — so Jose always knows what's on his bill, and why. That's what a broker is supposed to be.",
   },
   {
     hook: "The power company never calls.",
@@ -142,11 +142,13 @@ function Stories() {
         <div className="mx-auto max-w-3xl text-center">
           <FadeIn>
             <span className="eyebrow justify-center">Real stories, real bills</span>
-            <h2 className="h2 mt-4">The stories Ben tells every week</h2>
+            <h2 className="h2 mt-4">Stories that might sound familiar</h2>
             <p className="p mx-auto mt-4 max-w-2xl text-lg">
-              These are the situations that land on Ben&apos;s desk — and the
-              ones he breaks down on video, contract by contract. If one of
-              them sounds like your shop, that&apos;s not a coincidence.
+              These are the situations that land on owners&apos; desks every
+              week — the renewal nobody noticed, the rate nobody explained,
+              the page nobody read. They&apos;re broken down on video,
+              contract by contract. If one of them sounds like your shop,
+              that&apos;s not a coincidence.
             </p>
           </FadeIn>
         </div>
@@ -184,7 +186,7 @@ const steps = [
   },
   {
     n: "2",
-    title: "Ben reads every line",
+    title: "Every line gets read",
     body: "Your rate, your end date, the page-two traps — plus a line-by-line check for billing errors and demand-charge waste, and real supplier bids on your usage.",
   },
   {
@@ -234,7 +236,7 @@ function MeetBen() {
     "The contract is written to beat you — unless somebody actually reads it.",
     "Owners over utilities. Every time.",
     "Every number in the open. No hidden markups, ever.",
-    "If I can't beat your rate, I'll tell you straight.",
+    "If your rate can't be beaten, you'll hear it straight.",
   ];
   return (
     <section className="band-dark">
@@ -246,19 +248,20 @@ function MeetBen() {
         <FadeIn>
           <span className="eyebrow">Meet Ben</span>
           <h2 className="mt-4 text-3xl font-bold tracking-tight text-white md:text-4xl">
-            The man who reads the paper
+            The person who&apos;ll read your bill
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-slate-300">
-            Ben Chang runs Chang Energy Group. He&apos;s a husband, a dad, and
-            a business owner himself — and he does the one thing the energy
-            companies count on you never doing: he reads the actual contract.
-            The filing. The receipt. Every line.
+            Ben Chang runs Chang Energy Group — and he&apos;s a business
+            owner himself, so he knows what a surprise bill does to a thin
+            month. His whole job is reading the contract you don&apos;t have
+            time to read: the rate, the end date, the fine print. Then
+            telling you, in plain English, what&apos;s actually in it.
           </p>
           <p className="mt-4 text-lg leading-relaxed text-slate-300">
-            That&apos;s why owners keep him. One pizza maker has trusted Ben
-            with his contract for ten years — not because of a sales pitch,
-            but because when the bill shows up, Ben can tell him exactly
-            what&apos;s on it and why.
+            That&apos;s the deal owners stick with. Jose Mendez has trusted
+            Ben with the energy contract at Montgomery Pizza for almost ten
+            years — not because of a sales pitch, but because when his bill
+            shows up, he knows exactly what&apos;s on it, and why.
           </p>
           <figure className="mt-8">
             <Image
@@ -269,8 +272,7 @@ function MeetBen() {
               className="w-52 rounded-2xl object-cover ring-1 ring-white/15 md:w-60"
             />
             <figcaption className="mt-3 text-sm text-slate-400">
-              Ben Chang — owner of Chang Energy Group. He reads every bill
-              himself.
+              Ben Chang — owner, Chang Energy Group.
             </figcaption>
           </figure>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -287,15 +289,15 @@ function MeetBen() {
             ))}
           </div>
           <p className="mt-4 text-sm text-slate-400">
-            Watch Ben break down real bills and real contracts — same stories,
-            every week.
+            Watch real bills and real contracts get broken down — new
+            stories every week.
           </p>
         </FadeIn>
 
         <FadeIn delay={120}>
           <div className="rounded-2xl border border-white/10 bg-white/5 p-7">
             <h3 className="text-sm font-semibold uppercase tracking-wider text-brand-300">
-              What Ben stands for
+              What you can count on
             </h3>
             <ul className="mt-5 space-y-4">
               {stands.map((t) => (
@@ -315,7 +317,7 @@ function MeetBen() {
               ))}
             </ul>
             <a href="#upload" className="btn btn-primary btn-lg mt-8 w-full">
-              Upload Your Bill — Ben Reads It Free
+              Upload Your Bill — Free Review
             </a>
           </div>
         </FadeIn>
@@ -443,9 +445,9 @@ function FinalCta() {
             Thirty seconds. One photo of your bill.
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-300">
-            That&apos;s all it takes to find out what you should be paying.
-            Ben reads it himself and tells you straight — usually within one
-            business day.
+            That&apos;s all it takes to find out what you should be paying —
+            and you&apos;ll hear it straight, usually within one business
+            day.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <a href="#upload" className="btn btn-primary btn-lg">
@@ -456,7 +458,7 @@ function FinalCta() {
             </a>
           </div>
           <p className="mt-6 text-sm text-slate-400">
-            Free review · No obligation · Ben reads every bill himself
+            Free review · No obligation · No sales calls
           </p>
         </FadeIn>
       </div>

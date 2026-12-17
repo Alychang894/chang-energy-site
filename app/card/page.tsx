@@ -62,7 +62,7 @@ export default function CardPage() {
           Owner — Chang Energy Group
         </p>
         <p className="mt-4 text-[15px] leading-relaxed text-slate-600">
-          I read your energy bill line by line and tell you straight if
+          Your bill, read line by line — and a straight answer on whether
           you&apos;re overpaying.
         </p>
 

@@ -27,8 +27,9 @@ export default function AboutPage() {
               I&apos;m Ben Chang. I read the paper.
             </h1>
             <p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-300">
-              Every bill. Every contract. Every line — including page two,
-              where the rate, the end date, and the traps live.
+              Page two of your contract holds your rate, your end date, and
+              the traps. Most owners never get the time to read it. That
+              page is this whole business — read with you, line by line.
             </p>
           </FadeIn>
         </div>
@@ -58,8 +59,9 @@ export default function AboutPage() {
                 <p>
                   I run Chang Energy Group out of Warminster, Pennsylvania —
                   PECO country. We&apos;re an energy-supply brokerage for
-                  businesses, and I do the one thing the energy companies
-                  count on you never doing: I read the paperwork.
+                  businesses, built for owners who never get a straight
+                  explanation of what they&apos;re paying — and would like
+                  one.
                 </p>
                 <p>
                   Here&apos;s how most owners meet their energy contract. A
@@ -68,32 +70,35 @@ export default function AboutPage() {
                   agreeing to. Nobody calls to explain it. Nobody warns you
                   when the rate doubles. The contract renewed itself while you
                   were busy running your business, and the first time you hear
-                  about it is the total at the bottom of page one.
+                  about it is the total at the bottom of page one. If any of
+                  that sounds familiar, it&apos;s not just you — it&apos;s
+                  how most contracts get signed.
                 </p>
                 <p>
-                  I built Chang Energy Group to be the person on the other
-                  side of that. When a business sends me a bill, I read it
-                  myself — not a call center, not an assistant. I check the
-                  rate against what the market is actually doing, I find the
-                  end date, and I tell the owner straight: here&apos;s what
+                  Chang Energy Group is the person on the other side of
+                  that. When you send your bill, it gets read by a person —
+                  not a call center, not an assistant. You get your rate
+                  checked against what the market is actually doing, your
+                  end date found, and a straight answer: here&apos;s what
                   you&apos;re paying, here&apos;s what you should be paying,
-                  and here&apos;s the paper that proves it. And if I
-                  can&apos;t beat what you&apos;ve got, I&apos;ll tell you
+                  and here&apos;s the paper that proves it. And if what
+                  you&apos;ve got can&apos;t be beaten, you&apos;ll hear
                   that too.
                 </p>
                 <p>
-                  That&apos;s not a pitch. It&apos;s just how this has always
-                  worked for me. Jose Mendez makes the pizzas at Montgomery
-                  Pizza, and he&apos;s trusted me with his energy contract
-                  for almost ten years. He didn&apos;t stay because of a
-                  sales pitch. He stayed because when his bill shows up, he
-                  knows exactly what&apos;s on it — and he knows I&apos;ll
-                  pick up the phone and walk him through it.
+                  That&apos;s not a pitch — it&apos;s what a decade with one
+                  client looks like. Jose Mendez makes the pizzas at
+                  Montgomery Pizza, and he&apos;s trusted me with his energy
+                  contract for almost ten years. He didn&apos;t stay because
+                  of a sales pitch. He stayed because when his bill shows
+                  up, he knows exactly what&apos;s on it — and one phone call
+                  walks him through it. That&apos;s the arrangement every
+                  owner who sends a bill is getting into.
                 </p>
                 <p>
                   We&apos;re based in Warminster and PECO is our home market,
                   and we can help businesses in any state where the energy
-                  market is open. So send me your bill. One photo is all it
+                  market is open. So send your bill. One photo is all it
                   takes.
                 </p>
               </div>
@@ -115,12 +120,12 @@ export default function AboutPage() {
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-lg text-slate-300">
               The review is free, there&apos;s no obligation, and there are no
-              sales calls — just a straight answer from the guy who read every
-              line.
+              sales calls — just a straight answer about what you&apos;re
+              paying, and what you should be.
             </p>
             <div className="mt-8">
               <Link href="/#upload" className="btn btn-primary btn-lg">
-                Upload Your Bill — Ben Reads It Free
+                Upload Your Bill — Free Review
               </Link>
             </div>
           </FadeIn>

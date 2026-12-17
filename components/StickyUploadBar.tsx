@@ -11,7 +11,7 @@ export default function StickyUploadBar() {
       <div className="flex items-center gap-3">
         <p className="min-w-0 flex-1 text-[13px] font-medium leading-snug text-white">
           Bill too high?
-          <span className="block text-slate-300">Ben reads yours free.</span>
+          <span className="block text-slate-300">Get yours read — free.</span>
         </p>
         <Link href="/#upload" className="btn btn-primary flex-none">
           Upload My Bill
