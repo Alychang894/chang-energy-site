@@ -10,13 +10,13 @@ import { SOCIALS } from "../../lib/socials";
 export const metadata: Metadata = {
   title: { absolute: "Ben Chang — Chang Energy Group" },
   description:
-    "Ben Chang, owner of Chang Energy Group. I read your energy bill line by line and tell you straight if you're overpaying.",
+    "Ben Chang, owner of Chang Energy Group. Your bill, read line by line — and a straight answer on whether you're overpaying.",
   alternates: { canonical: "/card" },
   robots: { index: false, follow: false },
   openGraph: {
     title: "Ben Chang — Chang Energy Group",
     description:
-      "I read your energy bill line by line and tell you straight if you're overpaying.",
+      "Your bill, read line by line — and a straight answer on whether you're overpaying.",
     url: "/card",
     type: "profile",
     images: [
@@ -32,15 +32,15 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Ben Chang — Chang Energy Group",
     description:
-      "I read your energy bill line by line and tell you straight if you're overpaying.",
+      "Your bill, read line by line — and a straight answer on whether you're overpaying.",
     images: ["/images/ben-chang.jpg"],
   },
 };
 
 const actions = [
-  { href: "tel:+12673408300", label: "Call Ben" },
-  { href: "sms:+12673408300", label: "Text Ben" },
-  { href: "mailto:ben@changenergygroup.com", label: "Email Ben" },
+  { href: "tel:+12673408300", label: "Call" },
+  { href: "sms:+12673408300", label: "Text" },
+  { href: "mailto:ben@changenergygroup.com", label: "Email" },
 ];
 
 export default function CardPage() {

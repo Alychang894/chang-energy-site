@@ -10,7 +10,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Free Business Energy Bill Review — Ben Chang",
   description:
-    "Bill doubled? Rate tripled? Nobody warned you. Ben Chang reads business energy bills for free — every line, including page two. Upload your bill in 30 seconds.",
+    "Bill doubled? Rate tripled? Nobody warned you. Your business energy bill gets read for free — every line, including page two. Upload your bill in 30 seconds.",
   alternates: { canonical: "/" },
 };
 
@@ -31,7 +31,7 @@ function HeroHome() {
         <FadeIn>
           <div className="text-white">
             <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-brand-200 ring-1 ring-white/15 backdrop-blur">
-              Ben Chang · Chang Energy Group
+              Chang Energy Group
             </p>
             <h1 className="mt-6 text-4xl font-bold leading-[1.08] tracking-tight md:text-6xl">
               Your bill doubled.
@@ -43,8 +43,8 @@ function HeroHome() {
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-200 md:text-xl">
               Page two of your bill is where your rate, your end date, and the
               traps live — the fine print nobody has time to read. Send yours
-              over: Ben reads it line by line and tells you straight what you
-              should be paying. Free, and no sales pitch.
+              over and it gets read line by line — with a straight answer on
+              what you should be paying. Free, and no sales pitch.
             </p>
             <ul className="mt-7 space-y-2.5 text-[15px] text-slate-200">
               {[
@@ -246,7 +246,7 @@ function MeetBen() {
       />
       <div className="relative mx-auto grid max-w-7xl items-start gap-10 px-6 py-20 md:py-24 lg:grid-cols-2">
         <FadeIn>
-          <span className="eyebrow">Meet Ben</span>
+          <span className="eyebrow">Meet your broker</span>
           <h2 className="mt-4 text-3xl font-bold tracking-tight text-white md:text-4xl">
             The person who&apos;ll read your bill
           </h2>
@@ -259,9 +259,10 @@ function MeetBen() {
           </p>
           <p className="mt-4 text-lg leading-relaxed text-slate-300">
             That&apos;s the deal owners stick with. Jose Mendez has trusted
-            Ben with the energy contract at Montgomery Pizza for almost ten
-            years — not because of a sales pitch, but because when his bill
-            shows up, he knows exactly what&apos;s on it, and why.
+            one broker with the energy contract at Montgomery Pizza for
+            almost ten years — not because of a sales pitch, but because
+            when his bill shows up, he knows exactly what&apos;s on it, and
+            why.
           </p>
           <figure className="mt-8">
             <Image

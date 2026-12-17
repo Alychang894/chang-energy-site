@@ -7,7 +7,7 @@ import FadeIn from "../../components/FadeIn";
 export const metadata: Metadata = {
   title: "About Ben Chang",
   description:
-    "Meet Ben Chang, owner of Chang Energy Group in Warminster, PA. He reads every business energy bill himself — every line, including page two — and tells you straight if you're overpaying.",
+    "Ben Chang, owner of Chang Energy Group in Warminster, PA. Your business energy bill gets read line by line — including page two — and you get a straight answer on whether you're overpaying.",
   alternates: { canonical: "/about" },
 };
 
