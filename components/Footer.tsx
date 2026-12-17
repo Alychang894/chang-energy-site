@@ -46,9 +46,9 @@ export default function Footer() {
               <Logo variant="light" className="h-9 w-auto" />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
-              Ben Chang reads your energy bill so you don&apos;t have to — and
-              shows you what you should be paying. Plain English, every number
-              in the open.
+              Your energy bill gets read line by line, so you don&apos;t have
+              to — and you see exactly what you should be paying. Plain
+              English, every number in the open.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               {SOCIALS.map((s) => (
