@@ -21,6 +21,14 @@ type Post = {
 
 const posts: Post[] = [
   {
+    slug: "daycare-preschool-energy-costs",
+    title: "Daycare and Preschool Energy Costs: Warm Rooms, Hot Water, and Long Winter Days",
+    date: "2026-12-18",
+    summary:
+      "A daycare or preschool has to stay warm, bright, and clean all day — there is no turning things down while the kids are there. Where the winter money goes, which part of the bill you can shop, and the checks to make now.",
+    tag: "Industry Spotlight",
+  },
+  {
     slug: "space-heater-energy-costs",
     title: "The Space Heater Problem: A Small Plug With a Big Winter Bill",
     date: "2026-12-16",
