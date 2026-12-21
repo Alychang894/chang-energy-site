@@ -21,6 +21,14 @@ type Post = {
 
 const posts: Post[] = [
   {
+    slug: "coffee-shop-energy-costs",
+    title: "Coffee Shop Energy Costs: Espresso Machines, Warm Rooms, and the Winter Morning Rush",
+    date: "2026-12-21",
+    summary:
+      "A coffee shop starts before dawn, keeps water hot all day, and has to feel warm the moment the first customer walks in. Where the winter money goes, which part of the bill you can shop, and the checks to make now.",
+    tag: "Industry Spotlight",
+  },
+  {
     slug: "daycare-preschool-energy-costs",
     title: "Daycare and Preschool Energy Costs: Warm Rooms, Hot Water, and Long Winter Days",
     date: "2026-12-18",
