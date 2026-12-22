@@ -2,7 +2,6 @@
 import type { Metadata } from "next";
 import Offering from "../components/Offering";
 import FadeIn from "../components/FadeIn";
-import QuickUpload from "../components/QuickUpload";
 import HeroFork from "../components/HeroFork";
 import { SOCIALS } from "../lib/socials";
 import Image from "next/image";
@@ -73,9 +72,6 @@ function HeroHome() {
 
         <FadeIn delay={150}>
           <HeroFork />
-          <div id="commercial-upload" className="scroll-mt-24">
-            <QuickUpload />
-          </div>
         </FadeIn>
       </div>
     </section>
@@ -168,7 +164,7 @@ function Stories() {
                   {s.body}
                 </p>
                 <a
-                  href="#upload"
+                  href="/contact"
                   className="mt-5 text-sm font-semibold text-brand-600 hover:text-brand-700"
                 >
                   Get your bill read →
@@ -321,7 +317,7 @@ function MeetBen() {
                 </li>
               ))}
             </ul>
-            <a href="#upload" className="btn btn-primary btn-lg mt-8 w-full">
+            <a href="/contact" className="btn btn-primary btn-lg mt-8 w-full">
               Upload Your Bill — Free Review
             </a>
           </div>
@@ -455,7 +451,7 @@ function FinalCta() {
             day.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <a href="#upload" className="btn btn-primary btn-lg">
+            <a href="/contact" className="btn btn-primary btn-lg">
               Upload My Bill
             </a>
             <a href="mailto:ben@changenergygroup.com" className="btn btn-lg btn-outline-light">

@@ -13,7 +13,7 @@ export default function StickyUploadBar() {
           Bill too high?
           <span className="block text-slate-300">Get yours read — free.</span>
         </p>
-        <Link href="/#upload" className="btn btn-primary flex-none">
+        <Link href="/contact" className="btn btn-primary flex-none">
           Upload My Bill
         </Link>
       </div>

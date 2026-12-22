@@ -74,7 +74,7 @@ export default function CardPage() {
           >
             Save to Contacts
           </a>
-          <Link href="/#upload" className="btn btn-primary btn-lg w-full">
+          <Link href="/contact" className="btn btn-primary btn-lg w-full">
             Upload Your Bill — Free Review
           </Link>
           {actions.map((a) => (

@@ -250,7 +250,7 @@ export default function AboutPage() {
               should be.
             </p>
             <div className="mt-8">
-              <Link href="/#upload" className="btn btn-primary btn-lg">
+              <Link href="/contact" className="btn btn-primary btn-lg">
                 Upload Your Bill — Free Review
               </Link>
             </div>

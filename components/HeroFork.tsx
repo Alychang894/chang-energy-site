@@ -1,14 +1,9 @@
-"use client";
 import Link from "next/link";
 
 // Homepage fork: residential visitors go to the instant self-signup page;
-// commercial visitors stay with the existing one-photo bill review flow.
+// commercial visitors go to the business bill-review page (/contact).
+// No upload form sits under the buttons — each button routes to its own page.
 export default function HeroFork() {
-  function goCommercial() {
-    document
-      .getElementById("commercial-upload")
-      ?.scrollIntoView({ behavior: "smooth", block: "center" });
-  }
 
   return (
     <div className="mb-5 rounded-2xl bg-white/10 p-4 ring-1 ring-white/15 backdrop-blur md:p-5">
@@ -27,9 +22,8 @@ export default function HeroFork() {
             For your home — see today&apos;s rates and sign up online now.
           </span>
         </Link>
-        <button
-          type="button"
-          onClick={goCommercial}
+        <Link
+          href="/contact"
           className="rounded-xl bg-white px-4 py-3.5 text-left transition-colors hover:bg-slate-100"
         >
           <span className="block text-lg font-bold text-slate-900">
@@ -38,7 +32,7 @@ export default function HeroFork() {
           <span className="mt-0.5 block text-sm leading-snug text-slate-600">
             For your business — free bill review.
           </span>
-        </button>
+        </Link>
       </div>
     </div>
   );
