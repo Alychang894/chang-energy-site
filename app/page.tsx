@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Offering from "../components/Offering";
 import FadeIn from "../components/FadeIn";
 import QuickUpload from "../components/QuickUpload";
+import HeroFork from "../components/HeroFork";
 import { SOCIALS } from "../lib/socials";
 import Image from "next/image";
 import Link from "next/link";
@@ -71,7 +72,10 @@ function HeroHome() {
         </FadeIn>
 
         <FadeIn delay={150}>
-          <QuickUpload />
+          <HeroFork />
+          <div id="commercial-upload" className="scroll-mt-24">
+            <QuickUpload />
+          </div>
         </FadeIn>
       </div>
     </section>
