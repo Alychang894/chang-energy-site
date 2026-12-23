@@ -21,6 +21,14 @@ type Post = {
 
 const posts: Post[] = [
   {
+    slug: "warehouse-storage-energy-costs",
+    title: "Warehouse and Storage Energy Costs: Big Doors, High Ceilings, and Winter Heat That Escapes",
+    date: "2026-12-23",
+    summary:
+      "A warehouse or storage space is mostly air — high ceilings, big doors, and forklifts moving in and out all day. Where the winter money goes, which part of the bill you can shop, and the checks to make now.",
+    tag: "Industry Spotlight",
+  },
+  {
     slug: "coffee-shop-energy-costs",
     title: "Coffee Shop Energy Costs: Espresso Machines, Warm Rooms, and the Winter Morning Rush",
     date: "2026-12-21",
