@@ -21,6 +21,14 @@ type Post = {
 
 const posts: Post[] = [
   {
+    slug: "january-energy-reset-small-business",
+    title: "The January Energy Reset: 5 Checks to Start the Year Without a Bill Surprise",
+    date: "2026-12-25",
+    summary:
+      "January is the one month your contract dates, your budget, and your winter habits all line up for a reset. Five checks — put the notice deadline on the calendar, read the December bill closely, budget from last year's real numbers, clean up the habits December left behind, and pick your renewal window while there's still time.",
+    tag: "Seasonal",
+  },
+  {
     slug: "warehouse-storage-energy-costs",
     title: "Warehouse and Storage Energy Costs: Big Doors, High Ceilings, and Winter Heat That Escapes",
     date: "2026-12-23",
