@@ -21,6 +21,14 @@ type Post = {
 
 const posts: Post[] = [
   {
+    slug: "dry-cleaner-energy-costs",
+    title: "Dry Cleaner Energy Costs: Steam, Presses, Hot Water, and Winter Coats",
+    date: "2026-12-28",
+    summary:
+      "A dry cleaner runs on steam, hot water, and heat — and winter brings heavier coats, longer days, and a colder shop to warm. Where the money goes, which part of the bill you can shop, and the checks to make now.",
+    tag: "Industry Spotlight",
+  },
+  {
     slug: "january-energy-reset-small-business",
     title: "The January Energy Reset: 5 Checks to Start the Year Without a Bill Surprise",
     date: "2026-12-25",
