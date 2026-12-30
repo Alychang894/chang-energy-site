@@ -21,6 +21,14 @@ type Post = {
 
 const posts: Post[] = [
   {
+    slug: "salon-barbershop-energy-costs",
+    title: "Salon and Barbershop Energy Costs: Dryers, Hot Towels, and Warm Chairs in Winter",
+    date: "2026-12-30",
+    summary:
+      "A salon or barbershop runs on hot water, dryers, and a warm room — and winter adds cold chairs, wet coats, and a door that never stops. Where the money goes, which part of the bill you can shop, and the checks to make now.",
+    tag: "Industry Spotlight",
+  },
+  {
     slug: "dry-cleaner-energy-costs",
     title: "Dry Cleaner Energy Costs: Steam, Presses, Hot Water, and Winter Coats",
     date: "2026-12-28",
