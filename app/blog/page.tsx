@@ -21,6 +21,14 @@ type Post = {
 
 const posts: Post[] = [
   {
+    slug: "gym-january-rush-energy-costs",
+    title: "The January Gym Rush: More Members, Longer Hours, and a Bigger Winter Bill",
+    date: "2027-01-01",
+    summary:
+      "January brings new members, packed early classes, and locker rooms that never slow down — right in the middle of heating season. How to handle the rush without letting the winter bill eat the new sign-ups.",
+    tag: "Industry Spotlight",
+  },
+  {
     slug: "salon-barbershop-energy-costs",
     title: "Salon and Barbershop Energy Costs: Dryers, Hot Towels, and Warm Chairs in Winter",
     date: "2026-12-30",
